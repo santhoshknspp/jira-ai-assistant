@@ -1,0 +1,4 @@
+{
+  "approvedProjects": ["PROJ", "DEV"],
+  "defaultIssueType": "Task"
+}

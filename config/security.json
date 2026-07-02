@@ -1,0 +1,6 @@
+{
+  "requireHttps": true,
+  "minimalResponses": true,
+  "redactDescriptions": true,
+  "attachAllowedDirs": ["attachments"]
+}

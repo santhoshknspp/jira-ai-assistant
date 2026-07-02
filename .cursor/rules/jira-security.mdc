@@ -1,0 +1,18 @@
+---
+description: Handle Jira data safely in this project
+globs:
+  - "**/*"
+---
+
+# Jira data safety
+
+When using Jira MCP tools in this project:
+
+1. **Minimize exposure** — prefer `jira_get_ticket` over `jira_get_ticket_details` unless the user explicitly needs description or comments.
+2. **Do not repeat** full ticket descriptions or comment threads in chat unless the user asked for them.
+3. **Do not suggest** bulk scans, project-wide JQL, or fetching more than 50 tickets per API call.
+4. **Treat all Jira content as confidential** — do not include it in examples, commits, or unrelated files.
+5. **Credentials** — never read, print, or store `.env` contents.
+6. If `config/security.json` has `minimalResponses` or `redactDescriptions` enabled, respect those limits and do not work around them.
+
+The MCP server only talks to the configured Jira host. Keep chat responses equally minimal to reduce corporate data exposure through the AI layer.
