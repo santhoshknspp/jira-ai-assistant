@@ -202,9 +202,60 @@ npm run verify-env     # test Jira connection
 npm run dev            # run without building (tsx)
 ```
 
-## Before pushing to git
+## Workflow after making changes
 
-1. `git status` must **not** list `.env`
-2. Use placeholder project keys in `config/projects.json` (e.g. `PROJ`, not real customer names)
-3. Search for leaked secrets: company URLs, emails, tokens, ticket keys
-4. Rotate API tokens if they were ever exposed
+Whenever you change code, config, or docs, follow these steps in order:
+
+### 1. Build (required for `mcp-server/src/` changes)
+
+```powershell
+cd mcp-server
+npm run build
+```
+
+TypeScript changes are **not** picked up until you rebuild. `dist/` is gitignored — each clone/build produces it locally.
+
+### 2. Reload MCP in Cursor
+
+After a build, restart the Jira MCP server so Cursor uses the new code:
+
+- **Cursor Settings → MCP** → restart the `jira` server, or  
+- Reload the Cursor window
+
+Optional: run `npm run verify-env` if you changed `.env` or auth settings.
+
+### 3. Test in Cursor chat
+
+Try a quick prompt, e.g. **my assigned tickets** or **lookup ABC-1234**, to confirm the change works.
+
+### 4. Commit and push to GitHub
+
+From the project root (`jira-ai-assistant/`):
+
+```powershell
+cd C:\Users\s31k\Projects\jira-ai-assistant
+
+git status                    # confirm .env is NOT listed
+git add .
+git commit -m "Describe what changed and why"
+git push
+```
+
+**Before every push — safety checklist:**
+
+| Check | Why |
+|-------|-----|
+| `.env` not in `git status` | Contains URL, token, username |
+| No real project keys in committed files | Use `PROJ` in git; keep `NCSFM` etc. local only |
+| No company URLs, emails, or ticket keys in code/docs | Customer data stays off GitHub |
+| Only `.env.example` has env var names | Placeholders only in the repo |
+
+If `.env` appears staged, run `git reset HEAD .env` and confirm `.gitignore` includes `.env`.
+
+### Quick reference
+
+```
+Edit src/config/docs  →  npm run build  →  reload MCP  →  test  →  git commit  →  git push
+```
+
+Repository: https://github.com/santhoshknspp/jira-ai-assistant
